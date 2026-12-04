@@ -11,8 +11,9 @@ interface ProjectCardProps {
 
 function ProjectThumbnail({ project }: { project: Project }) {
   const [imgError, setImgError] = useState(false);
+  const imgSrc = project.images?.[0] ?? project.image;
 
-  if (!project.image || (imgError && !project.images?.length)) {
+  if (!imgSrc || imgError) {
     return (
       <div
         style={{
@@ -30,8 +31,6 @@ function ProjectThumbnail({ project }: { project: Project }) {
       </div>
     );
   }
-
-  const imgSrc = project.images && project.images.length > 0 ? project.images[0] : project.image;
 
   return (
     <img

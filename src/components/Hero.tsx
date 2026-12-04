@@ -51,8 +51,8 @@ export function Hero() {
           position: 'absolute',
           inset: 0,
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px)
+            linear-gradient(color-mix(in srgb, var(--text-primary) 3%, transparent) 1px, transparent 1px),
+            linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 3%, transparent) 1px, transparent 1px)
           `,
           backgroundSize: '60px 60px',
           maskImage: 'radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%)',
@@ -73,7 +73,7 @@ export function Hero() {
           width: '500px',
           height: '500px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, color-mix(in srgb, var(--text-primary) 6%, transparent) 0%, transparent 70%)',
           top: '-100px',
           right: '-100px',
           pointerEvents: 'none',
@@ -91,7 +91,7 @@ export function Hero() {
           width: '400px',
           height: '400px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, color-mix(in srgb, var(--text-primary) 4%, transparent) 0%, transparent 70%)',
           bottom: '-80px',
           left: '-80px',
           pointerEvents: 'none',
@@ -133,7 +133,7 @@ export function Hero() {
                 width: '12rem',
                 height: '12rem',
                 borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 40%, transparent 70%)',
+                background: 'radial-gradient(circle, color-mix(in srgb, var(--text-primary) 6%, transparent) 0%, color-mix(in srgb, var(--text-primary) 3%, transparent) 40%, transparent 70%)',
                 pointerEvents: 'none',
                 zIndex: 0,
               }}
@@ -144,11 +144,11 @@ export function Hero() {
                 width: '100%',
                 height: '100%',
                 borderRadius: '50%',
-                border: '2px solid #1A1A1A',
+                border: '2px solid var(--border)',
                 overflow: 'hidden',
                 position: 'relative',
                 zIndex: 1,
-                boxShadow: '0 0 60px rgba(0, 0, 0, 0.5), 0 0 120px rgba(255, 255, 255, 0.02)',
+                boxShadow: '0 0 60px rgba(0, 0, 0, 0.5), 0 0 120px color-mix(in srgb, var(--text-primary) 3%, transparent)',
               }}
             >
               {!imgError ? (
@@ -172,7 +172,7 @@ export function Hero() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 0 60px rgba(0, 0, 0, 0.5), 0 0 120px rgba(255, 255, 255, 0.02)',
+                    boxShadow: '0 0 60px rgba(0, 0, 0, 0.5), 0 0 120px color-mix(in srgb, var(--text-primary) 3%, transparent)',
                   }}
                 >
                   {PERSONAL_INFO.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
@@ -204,8 +204,8 @@ export function Hero() {
                 alignItems: 'center',
                 gap: '0.5rem',
                 padding: '0.375rem 1rem',
-                background: 'rgba(255,255,255,0.04)',
-                border: '1px solid rgba(255,255,255,0.08)',
+                background: 'color-mix(in srgb, var(--text-primary) 4%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--text-primary) 8%, transparent)',
                 borderRadius: '9999px',
                 fontSize: '0.75rem',
                 fontWeight: 500,

@@ -28,13 +28,6 @@ export const TYPING_ROLES = [
   'Full Stack Dev',
 ];
 
-export const STATS = [
-  { label: 'Projects Built', value: '4+' },
-  { label: 'Certifications', value: '15+' },
-  { label: 'Technologies', value: '15+' },
-  { label: 'Years Learning', value: '3+' },
-];
-
 export const SKILLS = [
   // Languages
   { name: 'Python', category: 'Language' },
@@ -108,7 +101,7 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'alevel',
     type: 'alevel',
-    institution: 'St. Joseph Vaz Collage, Wennappuwa',
+    institution: 'St. Joseph Vaz College, Wennappuwa',
     degree: 'Advanced Level (A/L)',
     duration: '2018 – 2020',
     status: 'Completed',
@@ -123,7 +116,7 @@ export const EDUCATION: EducationItem[] = [
   {
     id: 'olevel',
     type: 'olevel',
-    institution: 'President Collage, Nattandiya',
+    institution: 'President College, Nattandiya',
     degree: 'Ordinary Level (O/L)',
     duration: '2012 – 2018',
     status: 'Completed',
@@ -197,7 +190,7 @@ export const CERTIFICATES: Certificate[] = [
     credentialId: '10478593',
     verificationUrl: 'https://simpli-web.app.link/e/elaf4YkPV4b',
     description: 'Self-paced online course that teaches you how to build computer programs that learn from data to make predictions and automated decisions—without needing a background in complex math.',
-    skills: ['Machine Learning', 'Data Classification', 'Cluster', 'Model Evaluatio'],
+    skills: ['Machine Learning', 'Data Classification', 'Cluster', 'Model Evaluation'],
     category: 'Machine Learning',
     status: 'Completed',
     image: `${import.meta.env.BASE_URL}images/certifications/ml_beginner.PNG`,
@@ -238,7 +231,7 @@ export const CERTIFICATES: Certificate[] = [
     completionDate: '2015',
     credentialId: 'Certification',
     verificationUrl: 'Certification',
-    description: 'This course has provided me with a solid understanding of computer hardware, including the basic principles of computer hardware and the basic principles of computer hardware.',
+    description: 'Covered the fundamentals of computer hardware, including PC components, system assembly, troubleshooting, and operating system and software installation.',
     skills: ['Computer parts', 'Hardware Assembling', 'Troubleshooting', 'Software installation', 'System Installation'],
     category: 'Hardware',
     status: 'Completed',
@@ -281,7 +274,7 @@ export const CERTIFICATES: Certificate[] = [
     credentialId: 'UOMSDHGJ',
     verificationUrl: 'https://www.sololearn.com/certificates/CC-UOMSDHGJ',
     description: 'Completed the Introduction to SQL certification from SoloLearn, gaining foundational knowledge of relational databases, SQL queries, and database management. Developed skills in writing SQL statements, retrieving and manipulating data, working with tables, filtering records, and understanding database structures. This certification strengthened my ability to manage and analyze data effectively for software development and data-driven applications.',
-    skills: ['SQL', 'MySQL', 'Relational Databases', 'Database Management System (DBMS)', 'Database Management System (DBMS)'],
+    skills: ['SQL', 'MySQL', 'Relational Databases', 'Database Management System (DBMS)'],
     category: 'Database',
     status: 'Completed',
     image: `${import.meta.env.BASE_URL}images/certifications/introduction_sql.PNG`,
@@ -346,7 +339,7 @@ export interface Project {
   technologies: string[];
   github: string;
   liveUrl?: string;
-  image: string;
+  image?: string;
   images?: string[];
   features: string[];
   challenges: string[];
@@ -368,7 +361,6 @@ export const PROJECTS: Project[] = [
     duration: '3 months',
     technologies: ['Node.js', 'Express', 'MySQL', 'React', 'Vite', 'Electron'],
     github: 'https://github.com/IsurangaHerath/POS_System',
-    image: '/images/projects/pos-system.jpg',
     images: [`${import.meta.env.BASE_URL}images/projects/pos_system/signup.png`, `${import.meta.env.BASE_URL}images/projects/pos_system/login.png`, `${import.meta.env.BASE_URL}images/projects/pos_system/dashboard.png`, `${import.meta.env.BASE_URL}images/projects/pos_system/products.png`, `${import.meta.env.BASE_URL}images/projects/pos_system/settings.png`, `${import.meta.env.BASE_URL}images/projects/pos_system/user.png`],
     liveUrl: 'https://pos-system-1-aia1.onrender.com/',
     features: [
@@ -412,7 +404,6 @@ export const PROJECTS: Project[] = [
     duration: '2 months',
     technologies: ['React 18', 'Node.js', 'Express', 'JavaScript', 'SQLite'],
     github: 'https://github.com/IsurangaHerath/Task_Scheduler',
-    image: '/images/projects/task-scheduler.jpg',
     images: [`${import.meta.env.BASE_URL}images/projects/task_scheduler/login.png`, `${import.meta.env.BASE_URL}images/projects/task_scheduler/signup.png`, `${import.meta.env.BASE_URL}images/projects/task_scheduler/dashboard.png`, `${import.meta.env.BASE_URL}images/projects/task_scheduler/calender.png`, `${import.meta.env.BASE_URL}images/projects/task_scheduler/users.png`, `${import.meta.env.BASE_URL}images/projects/task_scheduler/a_dashboard.png`, `${import.meta.env.BASE_URL}images/projects/task_scheduler/settings.png`,`${import.meta.env.BASE_URL}images/projects/task_scheduler/mobile1.png`,`${import.meta.env.BASE_URL}images/projects/task_scheduler/mobile2.png`],
     liveUrl: 'https://task-scheduler-client.netlify.app/',
     features: [
@@ -455,7 +446,6 @@ export const PROJECTS: Project[] = [
     duration: '1 month',
     technologies: ['Python 3.12', 'Pandas', 'NumPy', 'scikit-learn', 'Streamlit', 'Matplotlib', 'Seaborn', 'Jupyter', 'joblib', 'pytest', 'GitHub Actions'],
     github: 'https://github.com/IsurangaHerath/House_Price_Prediction',
-    image: '/images/projects/house-price.jpg',
     features: [
       'Dataset loading with schema, dtype and target-range validation',
       'Comparison of 4 models (Dummy, Linear, Ridge, Random Forest) with 5-fold CV',
@@ -501,7 +491,6 @@ export const PROJECTS: Project[] = [
     duration: '1 month',
     technologies: ['Python 3.12', 'Pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Seaborn', 'JupyterLab', 'pytest'],
     github: 'https://github.com/IsurangaHerath/Retail_Sales_Forecasting',
-    image: '/images/projects/retail-sales.jpg',
     features: [
       'Dataset loading and schema inspection',
       'EDA of temporal and seasonal sales patterns',
@@ -546,9 +535,6 @@ export const PROJECTS: Project[] = [
     duration: '2 months',
     technologies: ['Python', 'Flask', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
     github: 'https://github.com/IsurangaHerath/Online_Voting_System',
-    image: '/images/projects/voting-system.jpg',
-    images: ['/images/projects/voting-system.jpg'],
-    liveUrl: '#',
     features: [
       'Secure voter registration and authentication',
       'One vote per user enforcement',
@@ -591,9 +577,6 @@ export const PROJECTS: Project[] = [
     duration: '2 months',
     technologies: ['JavaScript', 'Node.js', 'HTML5', 'CSS3'],
     github: 'https://github.com/IsurangaHerath/Expense_Tracker',
-    image: '/images/projects/expense-tracker.jpg',
-    images: ['/images/projects/expense-tracker.jpg'],
-    liveUrl: '#',
 
     features: [
       'Add and manage daily expenses',
@@ -636,4 +619,17 @@ export const PROJECTS: Project[] = [
 
     architecture: 'A collaborative web-based expense management application developed using a modular structure. Team members worked on separate features using Git branches and GitHub, with changes integrated through a shared repository and collaborative development workflow.'
   }
+];
+
+// ============================================================
+//  STATS (derived from the data above so they never go stale)
+// ============================================================
+
+const DIPLOMA_CERT_COUNT = EDUCATION.reduce((n, e) => n + (e.certifications?.length ?? 0), 0);
+
+export const STATS = [
+  { label: 'Projects Built', value: `${PROJECTS.length}+` },
+  { label: 'Certifications', value: `${CERTIFICATES.length + DIPLOMA_CERT_COUNT}+` },
+  { label: 'Technologies', value: `${SKILLS.length}+` },
+  { label: 'Years Learning', value: `${new Date().getFullYear() - 2022}+` },
 ];

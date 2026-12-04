@@ -2,7 +2,7 @@
       "name": "Portfolio Website",
       "version": "0.1.0",
       "private": true,
-      "homepage": "https://IsurangaHerath.github.io/myPortfolio",
+      "homepage": "https://IsurangaHerath.github.io/My_Portfolio",
       "dependencies": {
             "@emailjs/browser": "^4.4.1",
             "@radix-ui/react-accordion": "^1.2.3",

@@ -11,7 +11,7 @@ interface ProjectModalProps {
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [activeTab, setActiveTab] = useState<'overview' | 'architecture' | 'lessons'>('overview');
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const images = project.images && project.images.length > 0 ? project.images : [project.image];
+  const images = project.images?.length ? project.images : project.image ? [project.image] : [];
 
   const goToPrev = () => {
     setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -38,7 +38,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           position: 'relative',
         }}
       >
-                <img
+        {images.length > 0 && <img
           src={images[currentImageIndex]}
           alt={`${project.title} screenshot`}
           onClick={() => setIsImageOpen(true)}
@@ -49,7 +49,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             transition: 'opacity 0.3s ease-in-out',
             cursor: 'zoom-in',
           }}
-        />
+        />}
         {images.length > 1 && (
           <>
             <button
