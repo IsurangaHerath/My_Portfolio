@@ -1,44 +1,9 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, MapPin, Phone, Github, Linkedin, Download } from 'lucide-react';
 import { SectionHeader } from './ui/SectionHeader';
 import { AnimatedSection } from './ui/AnimatedSection';
 import { PERSONAL_INFO } from '../constants/data';
-import type { ContactFormData } from '../services/emailService';
 
 export function Contact() {
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success'>('idle');
-
-  useEffect(() => {
-    if (submitStatus === 'success') {
-      const timer = setTimeout(() => setSubmitStatus('idle'), 8000);
-      return () => clearTimeout(timer);
-    }
-  }, [submitStatus]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 600));
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setIsSubmitting(false);
-    setSubmitStatus('success');
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
   return (
     <section
       id="contact"

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Github, ExternalLink, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Github, ExternalLink, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Project } from '../constants/data';
 
 interface ProjectModalProps {
