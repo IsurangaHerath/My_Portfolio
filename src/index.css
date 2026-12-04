@@ -689,10 +689,25 @@
   box-shadow: var(--shadow-xl);
 }
 
+/*
+ * Head-and-shoulders crop of profile.jpg (top of head → shirt pocket).
+ * Tune these two values if the crop needs adjusting:
+ *   --photo-zoom:  bigger = tighter crop (less of the body shown). 1 = whole photo.
+ *   --photo-top:   which point stays anchored when zooming. 0% = very top of the photo;
+ *                  raise it (e.g. 10%) if there is too much empty space above the head.
+ */
+.hero-photo {
+  --photo-zoom: 1.3;
+  --photo-top: 6%;
+}
+
 .hero-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 0%;
+  transform: scale(var(--photo-zoom));
+  transform-origin: 50% var(--photo-top);
   display: block;
 }
 
