@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
+import { PALETTE_SHORTCUT } from './CommandPalette';
+import { openPalette } from '../lib/events';
 import { useScrollVisibility } from '../hooks/useScrollVisibility';
 import { ThemeToggle } from './ui/ThemeToggle';
 
@@ -116,11 +118,19 @@ export function Navigation() {
               );
             })}
             <div className="desktop-nav-sep" style={{ width: '0.75rem' }} />
+            <button type="button" className="cmdk-trigger" onClick={openPalette} aria-label="Open search" title={`Search (${PALETTE_SHORTCUT})`}>
+              <Search size={14} />
+              <kbd className="cmdk-kbd">{PALETTE_SHORTCUT}</kbd>
+            </button>
             <ThemeToggle />
           </div>
 
           {/* Mobile right section: ThemeToggle + menu button */}
           <div className="mobile-right" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+            <button type="button" className="cmdk-trigger" onClick={openPalette} aria-label="Open search" title={`Search (${PALETTE_SHORTCUT})`}>
+              <Search size={14} />
+              <kbd className="cmdk-kbd">{PALETTE_SHORTCUT}</kbd>
+            </button>
             <ThemeToggle />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}

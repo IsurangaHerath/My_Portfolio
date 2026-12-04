@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { SectionHeader } from './ui/SectionHeader';
 import { FilterTabs } from './ui/FilterTabs';
+import { Modal } from './ui/Modal';
+import { EVENTS, onEvent, scrollToSection } from '../lib/events';
 import { StaggerContainer, StaggerItem } from './ui/AnimatedSection';
-import { CertificateCard } from './CertificateCard';
+import { CertificateCard, CertificateModal } from './CertificateCard';
 import { CERTIFICATES } from '../constants/data';
 
 const DOMAINS: Record<string, string> = {
@@ -38,6 +40,20 @@ export function Certifications() {
   const [expanded, setExpanded] = useState(false);
   const filtered = filter === ALL ? SORTED : SORTED.filter((c) => domainOf(c.category) === filter);
   const visible = expanded ? filtered : filtered.slice(0, INITIAL_COUNT);
+  const [paletteCertId, setPaletteCertId] = useState<string | null>(null);
+  const paletteCert = CERTIFICATES.find((c) => c.id === paletteCertId);
+
+  // Opened from the command palette
+  useEffect(
+    () =>
+      onEvent<string>(EVENTS.openCertificate, (id) => {
+        setFilter(ALL);
+        setExpanded(true);
+        scrollToSection('#certifications');
+        setPaletteCertId(id);
+      }),
+    [],
+  );
 
   return (
     <section
@@ -113,6 +129,10 @@ export function Certifications() {
           </p>
         </div>
       </div>
+
+      <Modal isOpen={!!paletteCert} onClose={() => setPaletteCertId(null)} maxWidth="640px">
+        {paletteCert && <CertificateModal cert={paletteCert} onClose={() => setPaletteCertId(null)} />}
+      </Modal>
 
       <style>{`
         @media (min-width: 640px) {

@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SectionHeader } from './ui/SectionHeader';
 import { StaggerContainer, StaggerItem } from './ui/AnimatedSection';
 import { FilterTabs } from './ui/FilterTabs';
+import { Modal } from './ui/Modal';
 import { ProjectCard } from './ProjectCard';
+import { ProjectModal } from './ProjectModal';
 import { PROJECTS } from '../constants/data';
+import { EVENTS, onEvent, scrollToSection } from '../lib/events';
 
 const ALL = 'All';
 
@@ -21,7 +24,20 @@ const FILTER_OPTIONS = [
 
 export function Projects() {
   const [filter, setFilter] = useState(ALL);
+  const [paletteProjectId, setPaletteProjectId] = useState<string | null>(null);
   const visible = filter === ALL ? SORTED_PROJECTS : SORTED_PROJECTS.filter((p) => p.category === filter);
+  const paletteProject = PROJECTS.find((p) => p.id === paletteProjectId);
+
+  // Opened from the command palette
+  useEffect(
+    () =>
+      onEvent<string>(EVENTS.openProject, (id) => {
+        setFilter(ALL);
+        scrollToSection('#projects');
+        setPaletteProjectId(id);
+      }),
+    [],
+  );
 
   return (
     <section
@@ -94,6 +110,10 @@ export function Projects() {
           </p>
         </div>
       </div>
+
+      <Modal isOpen={!!paletteProject} onClose={() => setPaletteProjectId(null)} maxWidth="720px">
+        {paletteProject && <ProjectModal project={paletteProject} onClose={() => setPaletteProjectId(null)} />}
+      </Modal>
 
       <style>{`
         @media (min-width: 768px) {

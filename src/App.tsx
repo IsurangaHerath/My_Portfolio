@@ -7,6 +7,7 @@ import { Projects } from './components/Projects';
 import { Contact } from './components/Contact';
 import { Navigation } from './components/Navigation';
 import { ChatWidget } from './components/ChatWidget';
+import { CommandPalette } from './components/CommandPalette';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Certifications />
         <Contact />
         <ChatWidget />
+        <CommandPalette />
       </div>
     </MotionConfig>
   );

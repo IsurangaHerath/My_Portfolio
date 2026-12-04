@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Github, Linkedin, Mail, ArrowDown, ArrowRight, Download } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowDown, ArrowRight, Download, MessageCircle } from 'lucide-react';
+import { openChat } from '../lib/events';
 import { useTypingAnimation } from '../hooks/useTypingAnimation';
 import { PERSONAL_INFO, TYPING_ROLES, STATS, PROJECTS } from '../constants/data';
 
@@ -119,6 +120,9 @@ export function Hero() {
               <a href={`mailto:${PERSONAL_INFO.email}`} className="btn-icon" aria-label="Send email">
                 <Mail size={18} />
               </a>
+              <button type="button" onClick={openChat} className="btn-ghost hero-ask">
+                <MessageCircle size={16} /> Ask my AI assistant
+              </button>
             </motion.div>
           </div>
 

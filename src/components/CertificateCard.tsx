@@ -86,7 +86,7 @@ function CertificateCardThumbnail({ cert }: { cert: Certificate }) {
 }
 
 // ─── Modal Content ─────────────────────────────────────────────────────────────
-function CertificateModal({ cert, onClose }: { cert: Certificate; onClose: () => void }) {
+export function CertificateModal({ cert, onClose }: { cert: Certificate; onClose: () => void }) {
   const [showImageViewer, setShowImageViewer] = useState(false);
   
   return (
