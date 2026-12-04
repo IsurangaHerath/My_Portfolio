@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, ChevronRight, CheckCircle } from 'lucide-react';
+import { Github, ExternalLink, ChevronRight, CheckCircle, Brain, Code2, Star } from 'lucide-react';
 import { Modal } from './ui/Modal';
 import type { Project } from '../constants/data';
 import { ProjectModal } from './ProjectModal';
@@ -14,20 +14,13 @@ function ProjectThumbnail({ project }: { project: Project }) {
   const imgSrc = project.images?.[0] ?? project.image;
 
   if (!imgSrc || imgError) {
+    const Icon = project.category === 'Machine Learning' ? Brain : Code2;
     return (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: 'linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-secondary) 100%)',
-        }}
-      >
-        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.05em' }}>
-          {(project.category || '').toUpperCase()}
+      <div className="project-thumb-placeholder">
+        <span className="project-thumb-icon" aria-hidden="true">
+          <Icon size={22} />
         </span>
+        <span className="project-thumb-title">{project.title}</span>
       </div>
     );
   }
@@ -69,31 +62,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
         }}
       >
         {/* Card Thumbnail */}
-        <div
-  style={{
-    height: '180px',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    background: 'linear-gradient(135deg, var(--bg-secondary)100%)',
-    borderBottom: '1px solid var(--border)',
-    padding: '2rem',
-    textAlign: 'center',
-  }}
->
-  <h2
-    style={{
-      fontSize: '1rem',
-      color: 'var(--text-primary)',
-      marginBottom: '0.5rem',
-      letterSpacing: '-0.03em',
-    }}
-  >
-    {project.title}
-  </h2>
-
-</div>
+        <div className="project-thumb">
+          {project.featured && (
+            <span className="featured-tag">
+              <Star size={11} fill="currentColor" /> Featured
+            </span>
+          )}
+          <ProjectThumbnail project={project} />
+        </div>
 
         {/* Card Body */}
         <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
@@ -128,6 +104,17 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <p className="body-sm" style={{ marginBottom: '1.25rem', flex: 1 }}>
             {project.shortDescription}
           </p>
+
+          {project.metrics && project.metrics.length > 0 && (
+            <div className="metric-row">
+              {project.metrics.map((m) => (
+                <span key={m.label} className="metric-badge">
+                  <span className="metric-badge-value">{m.value}</span>
+                  <span className="metric-badge-label">{m.label}</span>
+                </span>
+              ))}
+            </div>
+          )}
 
           {/* Role & Duration */}
           <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>

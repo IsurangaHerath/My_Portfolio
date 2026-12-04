@@ -165,6 +165,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {project.title}
         </h2>
         <p className="body-base" style={{ color: 'var(--text-muted)' }}>{project.description}</p>
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="metric-row" style={{ marginTop: '1rem', marginBottom: 0 }}>
+            {project.metrics.map((m) => (
+              <span key={m.label} className="metric-badge">
+                <span className="metric-badge-value">{m.value}</span>
+                <span className="metric-badge-label">{m.label}</span>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Navigation tabs */}

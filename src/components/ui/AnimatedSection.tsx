@@ -76,6 +76,7 @@ export function StaggerContainer({ children, className = '', style,  staggerDela
         },
       }}
       className={className}
+      style={style}
     >
       {children}
     </motion.div>

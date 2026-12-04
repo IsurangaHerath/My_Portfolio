@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Education } from './components/Education';
@@ -9,15 +10,17 @@ import { ChatWidget } from './components/ChatWidget';
 
 export default function App() {
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
-      <Navigation />
-      <Hero />
-      <About />
-      <Education />
-      <Certifications />
-      <Projects />
-      <Contact />
-      <ChatWidget />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
+        <Navigation />
+        <Hero />
+        <About />
+        <Education />
+        <Projects />
+        <Certifications />
+        <Contact />
+        <ChatWidget />
+      </div>
+    </MotionConfig>
   );
 }

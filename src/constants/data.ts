@@ -5,6 +5,7 @@
 export const PERSONAL_INFO = {
   name: 'Isuranga Herath',
   role: 'Computer Science Undergraduate',
+  tagline: 'I build machine learning models and the full-stack apps that put them to work.',
   email: 'navodyaisuranga10@gmail.com',
   phone: '+94 76 110 0953',
   location: 'Nattandiya, Puttalam, Sri Lanka',
@@ -347,11 +348,14 @@ export interface Project {
   lessonsLearned: string[];
   futureImprovements: string[];
   architecture?: string;
+  featured?: boolean;
+  metrics?: { label: string; value: string }[];
 }
 
 export const PROJECTS: Project[] = [
   {
     id: 'pos-system',
+    featured: true,
     title: 'POS System',
     shortDescription: 'A point of sale system for managing inventory, sales, and products',
     description: 'A comprehensive Point of Sale (POS) system built as a web application. It provides businesses with full inventory management, real-time sales tracking, transaction history, and reporting capabilities.',
@@ -437,6 +441,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'House_Price_Prediction',
+    featured: true,
+    metrics: [
+      { label: 'Test R²', value: '0.803' },
+      { label: 'MAE', value: '≈ $33k' },
+      { label: 'Tests', value: '29' },
+    ],
     title: 'House Price Prediction',
     shortDescription: 'Regression model predicting California median house values, with a Streamlit dashboard',
     description: 'A reproducible machine learning pipeline built on the 1990 California Housing dataset (20,640 block groups, 8 features). It compares Dummy, Linear, Ridge and Random Forest regressors using 5-fold cross-validation and a holdout test set. The best model, a Random Forest, reaches a test R² of 0.803 (MAE ≈ $33k). The project includes residual analysis and an interactive Streamlit dashboard for predictions.',
@@ -482,6 +492,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'Retail_Sales_Forecasting',
+    featured: true,
+    metrics: [
+      { label: 'Horizon', value: '14 days' },
+      { label: 'Models', value: '4' },
+    ],
     title: 'Retail Sales Forecasting',
     shortDescription: 'Time-series pipeline forecasting 14-day daily grocery sales',
     description: 'A reproducible time-series forecasting pipeline built on Kaggle\'s "Store Sales – Time Series Forecasting" data (sales, stores, transactions, oil prices and holidays). It compares naive, seasonal-naive and moving-average baselines with a Random Forest model using calendar, lag and rolling-window features. Chronological validation prevents future-data leakage, and models are evaluated with MAE and RMSE.',

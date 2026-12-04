@@ -1,9 +1,28 @@
+import { useState } from 'react';
 import { SectionHeader } from './ui/SectionHeader';
 import { StaggerContainer, StaggerItem } from './ui/AnimatedSection';
+import { FilterTabs } from './ui/FilterTabs';
 import { ProjectCard } from './ProjectCard';
 import { PROJECTS } from '../constants/data';
 
+const ALL = 'All';
+
+// Featured projects first, original order otherwise
+const SORTED_PROJECTS = [...PROJECTS].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+
+const FILTER_OPTIONS = [
+  { value: ALL, label: 'All', count: PROJECTS.length },
+  ...Array.from(new Set(PROJECTS.map((p) => p.category))).map((cat) => ({
+    value: cat,
+    label: cat,
+    count: PROJECTS.filter((p) => p.category === cat).length,
+  })),
+];
+
 export function Projects() {
+  const [filter, setFilter] = useState(ALL);
+  const visible = filter === ALL ? SORTED_PROJECTS : SORTED_PROJECTS.filter((p) => p.category === filter);
+
   return (
     <section
       id="projects"
@@ -17,10 +36,12 @@ export function Projects() {
         <SectionHeader
           eyebrow="Projects"
           title="Selected Works"
-          subtitle="A curated collection of projects showcasing my skills in full-stack development, data engineering, and building impactful applications."
+          subtitle="Machine learning pipelines with measurable results, and full-stack applications built end to end."
         />
 
-        <StaggerContainer staggerDelay={0.1}>
+        <FilterTabs options={FILTER_OPTIONS} value={filter} onChange={setFilter} ariaLabel="Filter projects by category" />
+
+        <StaggerContainer key={filter} staggerDelay={0.08}>
           <div
             className="projects-grid"
             style={{
@@ -29,7 +50,7 @@ export function Projects() {
               gap: '1.25rem',
             }}
           >
-            {PROJECTS.map((project) => (
+            {visible.map((project) => (
               <StaggerItem key={project.id}>
                 <ProjectCard project={project} />
               </StaggerItem>

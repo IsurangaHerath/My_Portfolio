@@ -1,9 +1,44 @@
+import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { SectionHeader } from './ui/SectionHeader';
+import { FilterTabs } from './ui/FilterTabs';
 import { StaggerContainer, StaggerItem } from './ui/AnimatedSection';
 import { CertificateCard } from './CertificateCard';
 import { CERTIFICATES } from '../constants/data';
 
+const DOMAINS: Record<string, string> = {
+  'Machine Learning': 'AI & ML',
+  'Artificial Intelligence': 'AI & ML',
+  'Prompt Engineering': 'AI & ML',
+  Programming: 'Development',
+  'Web Development': 'Development',
+  'Version Control': 'Development',
+  Database: 'Data',
+};
+const DOMAIN_ORDER = ['AI & ML', 'Development', 'Data', 'Other'];
+const domainOf = (category: string) => DOMAINS[category] ?? 'Other';
+
+// AI & ML first, then development, data, everything else (stable within a domain)
+const SORTED = [...CERTIFICATES].sort(
+  (a, b) => DOMAIN_ORDER.indexOf(domainOf(a.category)) - DOMAIN_ORDER.indexOf(domainOf(b.category)),
+);
+
+const ALL = 'All';
+const INITIAL_COUNT = 6;
+
+const FILTER_OPTIONS = [
+  { value: ALL, label: 'All', count: CERTIFICATES.length },
+  ...DOMAIN_ORDER.map((d) => ({ value: d, label: d, count: SORTED.filter((c) => domainOf(c.category) === d).length })).filter(
+    (o) => o.count > 0,
+  ),
+];
+
 export function Certifications() {
+  const [filter, setFilter] = useState(ALL);
+  const [expanded, setExpanded] = useState(false);
+  const filtered = filter === ALL ? SORTED : SORTED.filter((c) => domainOf(c.category) === filter);
+  const visible = expanded ? filtered : filtered.slice(0, INITIAL_COUNT);
+
   return (
     <section
       id="certifications"
@@ -18,7 +53,17 @@ export function Certifications() {
           subtitle="Professional certifications that demonstrate my commitment to continuous learning and skill development."
         />
 
-        <StaggerContainer staggerDelay={0.1}>
+        <FilterTabs
+          options={FILTER_OPTIONS}
+          value={filter}
+          onChange={(v) => {
+            setFilter(v);
+            setExpanded(false);
+          }}
+          ariaLabel="Filter certifications by domain"
+        />
+
+        <StaggerContainer key={filter + String(expanded)} staggerDelay={0.06}>
           <div
             className="certifications-grid"
             style={{
@@ -27,13 +72,29 @@ export function Certifications() {
               gap: '1.25rem',
             }}
           >
-            {CERTIFICATES.map((cert) => (
+            {visible.map((cert) => (
               <StaggerItem key={cert.id}>
                 <CertificateCard cert={cert} />
               </StaggerItem>
             ))}
           </div>
         </StaggerContainer>
+
+        {filtered.length > INITIAL_COUNT && (
+          <div className="show-more-wrap">
+            <button type="button" className="btn-secondary" onClick={() => setExpanded((e) => !e)} aria-expanded={expanded}>
+              {expanded ? (
+                <>
+                  Show less <ChevronUp size={16} />
+                </>
+              ) : (
+                <>
+                  Show all {filtered.length} <ChevronDown size={16} />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
         {/* Bottom callout */}
         <div

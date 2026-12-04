@@ -46,6 +46,9 @@ function CertThumbnail({ cert }: { cert: Certificate }) {
   );
 }
 function CertificateCardThumbnail({ cert }: { cert: Certificate }) {
+  const [imgError, setImgError] = useState(false);
+  const showImage = !!cert.image && !imgError;
+
   return (
     <div
       style={{
@@ -59,15 +62,25 @@ function CertificateCardThumbnail({ cert }: { cert: Certificate }) {
         background: 'linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-secondary) 100%)',
       }}
     >
-      <h2
-        style={{
-          color: 'var(--text-primary)',
-          fontSize: '1rem',
-          fontWeight: 700,
-        }}
-      >
-        {cert.title}
-      </h2>
+      {showImage ? (
+        <img
+          src={cert.image}
+          alt={`${cert.title} certificate`}
+          onError={() => setImgError(true)}
+          loading="lazy"
+          style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+        />
+      ) : (
+        <h2
+          style={{
+            color: 'var(--text-primary)',
+            fontSize: '1rem',
+            fontWeight: 700,
+          }}
+        >
+          {cert.title}
+        </h2>
+      )}
     </div>
   );
 }

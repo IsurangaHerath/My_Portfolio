@@ -1,16 +1,7 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { BookOpen, Brain, Code2, Database, FolderGit2, Award, Layers, Calendar } from 'lucide-react';
+import { BookOpen, Brain, Code2, Database, Layers, Wrench, Palette } from 'lucide-react';
 import { SectionHeader } from './ui/SectionHeader';
-import { AnimatedSection, StaggerContainer, StaggerItem } from './ui/AnimatedSection';
-import { PERSONAL_INFO, STATS, SKILLS } from '../constants/data';
-
-const statIcons: Record<string, React.ReactElement> = {
-  'Projects Built': <FolderGit2 size={22} />,
-  'Certifications': <Award size={22} />,
-  'Technologies': <Layers size={22} />,
-  'Years Learning': <Calendar size={22} />,
-};
+import { AnimatedSection } from './ui/AnimatedSection';
+import { PERSONAL_INFO, SKILLS } from '../constants/data';
 
 const featureCards = [
   {
@@ -35,7 +26,16 @@ const featureCards = [
   },
 ];
 
-const skillCategories = ['Language', 'Framework', 'AI/ML', 'Database', 'Design', 'Tools'];
+const skillGroups = [
+  { category: 'AI/ML', label: 'Data & AI', icon: Brain },
+  { category: 'Language', label: 'Languages', icon: Code2 },
+  { category: 'Framework', label: 'Frameworks', icon: Layers },
+  { category: 'Database', label: 'Databases', icon: Database },
+  { category: 'Tools', label: 'Tools', icon: Wrench },
+  { category: 'Design', label: 'Design', icon: Palette },
+]
+  .map((g) => ({ ...g, skills: SKILLS.filter((s) => s.category === g.category) }))
+  .filter((g) => g.skills.length > 0);
 
 export function About() {
   return (
@@ -52,92 +52,6 @@ export function About() {
           subtitle="A Computer Science undergraduate passionate about leveraging AI and data science to solve real-world problems."
         />
 
-        {/* Stats - ONE large analytics container with 4 horizontal sections */}
-        <StaggerContainer className="stats-grid" style={{
-          background: 'var(--bg-secondary)',
-          borderRadius: '1rem',
-          overflow: 'hidden',
-          border: '1px solid var(--border)',
-        }} staggerDelay={0.1}>
-          {STATS.map((stat) => (
-            <StaggerItem key={stat.label}>
-              <motion.div
-                className="stat-item"
-                transition={{ duration: 0.2 }}
-                style={{ cursor: 'default' }}
-              >
-                <div style={{
-                  width: '3rem',
-                  height: '3rem',
-                  borderRadius: '9999px',
-                  background: 'var(--bg-secondary)',
-                  border: '1px solid var(--border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--text-muted)',
-                  flexShrink: 0,
-                }}>
-                  {statIcons[stat.label]}
-                </div>
-                <div>
-                  <div style={{
-                    fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-                    fontWeight: 800,
-                    color: 'var(--text-primary)',
-                    letterSpacing: '-0.03em',
-                    lineHeight: 1,
-                  }}>
-                    {stat.value}
-                  </div>
-                  <div className="stat-label" style={{
-                    fontSize: '0.875rem',
-                    marginTop: '0.375rem',
-                    transition: 'color 200ms',
-                  }}>
-                    {stat.label}
-                  </div>
-                </div>
-              </motion.div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-
-        <style>{`
-          .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 1px;
-          }
-          .stats-grid .stat-item {
-            padding: 1.5rem 2rem;
-            display: flex !important;
-            align-items: center;
-            gap: 1rem;
-            background: var(--bg-secondary);
-            transition: background-color 200ms;
-          }
-          .stats-grid .stat-label {
-            color: var(--text-muted);
-            transition: color 200ms;
-          }
-          .stats-grid .stat-item:hover {
-            background: var(--bg-hover);
-          }
-          .stats-grid .stat-item:hover .stat-label {
-            color: var(--text-secondary);
-          }
-          @media (min-width: 640px) {
-            .stats-grid {
-              grid-template-columns: repeat(2, 1fr);
-            }
-          }
-          @media (min-width: 1024px) {
-            .stats-grid {
-              grid-template-columns: repeat(4, 1fr);
-            }
-          }
-        `}</style>
 
         {/* Bio + Feature cards */}
         <div
@@ -224,11 +138,23 @@ export function About() {
             }}
           >
             <p className="label-xs" style={{ marginBottom: '1.5rem' }}>Technologies & Skills</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-              {SKILLS.map((skill) => (
-                <span key={skill.name} className="skill-pill">
-                  {skill.name}
-                </span>
+            <div className="skill-groups">
+              {skillGroups.map(({ category, label, icon: Icon, skills }) => (
+                <div key={category} className="skill-group">
+                  <div className="skill-group-head">
+                    <span className="skill-group-icon" aria-hidden="true">
+                      <Icon size={16} />
+                    </span>
+                    {label}
+                  </div>
+                  <div className="skill-group-pills">
+                    {skills.map((skill) => (
+                      <span key={skill.name} className="skill-pill">
+                        {skill.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
