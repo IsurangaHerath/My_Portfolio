@@ -1,0 +1,238 @@
+/* ============================================
+   PROJECT MODAL
+   Global classes (.badge, .body-sm, ...) are loaded after this file,
+   so overrides of their properties use compound selectors.
+   ============================================ */
+
+.pmodal {
+  padding: 2rem;
+}
+
+/* Banner / carousel */
+.pmodal-banner {
+  width: 100%;
+  height: 240px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.pmodal-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease-in-out;
+  cursor: zoom-in;
+}
+
+.pmodal-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg-primary) 70%, transparent);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.pmodal-nav-btn--prev {
+  left: 0.75rem;
+}
+
+.pmodal-nav-btn--next {
+  right: 0.75rem;
+}
+
+.pmodal-dots {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.375rem;
+}
+
+/* background stays inline: depends on the current image index */
+.pmodal-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Header */
+.pmodal-header {
+  margin-bottom: 1.5rem;
+}
+
+.pmodal-badges {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.pmodal-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.body-base.pmodal-desc {
+  color: var(--text-muted);
+}
+
+.metric-row.pmodal-metrics {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+/* Tabs (color + border-bottom stay inline: depend on active tab) */
+.pmodal-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.btn-ghost.pmodal-tab {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+  text-transform: capitalize;
+  border-radius: 0;
+}
+
+/* Tab panels */
+.pmodal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.label-xs.pmodal-label {
+  margin-bottom: 0.75rem;
+}
+
+.label-xs.pmodal-label--tight {
+  margin-bottom: 0.5rem;
+}
+
+.pmodal-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pmodal-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.pmodal-feature-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.body-sm.pmodal-text-secondary {
+  color: var(--text-secondary);
+}
+
+.body-sm.pmodal-text-muted {
+  color: var(--text-muted);
+}
+
+.body-sm.pmodal-architecture {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.pmodal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pmodal-challenges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pmodal-challenge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.875rem;
+  border-radius: 0.5rem;
+}
+
+.pmodal-challenge-title {
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.pmodal-challenge-solution {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.pmodal-list {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.body-sm.pmodal-list-item {
+  margin-bottom: 0.375rem;
+}
+
+/* Actions */
+.pmodal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.btn-primary.pmodal-action,
+.btn-secondary.pmodal-action {
+  flex: 1;
+}
+
+/* Full-screen image viewer */
+.pmodal-viewer {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg-primary) 75%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: zoom-out;
+}
+
+.pmodal-viewer-img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}

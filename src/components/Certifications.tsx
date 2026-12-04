@@ -130,7 +130,7 @@ export function Certifications() {
         </div>
       </div>
 
-      <Modal isOpen={!!paletteCert} onClose={() => setPaletteCertId(null)} maxWidth="640px">
+      <Modal isOpen={!!paletteCert} onClose={() => setPaletteCertId(null)} maxWidth="640px" ariaLabel={paletteCert ? `${paletteCert.title} certificate` : undefined}>
         {paletteCert && <CertificateModal cert={paletteCert} onClose={() => setPaletteCertId(null)} />}
       </Modal>
 

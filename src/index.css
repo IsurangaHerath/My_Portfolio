@@ -93,7 +93,7 @@
 /* Cards */
 .card-dark {
   background-color: var(--bg-card);
-  color: #0A0A0A;
+  color: var(--text-primary);
   border: 1px solid var(--border);
   border-radius: 1rem;
   transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -108,7 +108,7 @@
 }
 
 .card-glass {
-  color: #0A0A0A;
+  color: var(--text-primary);
   background: color-mix(in srgb, var(--bg-card) 60%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -261,8 +261,8 @@
 }
 
 .input-dark:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 5%, transparent);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent);
 }
 
 /* Dividers */
@@ -368,7 +368,7 @@
 
 /* Focus states for accessibility */
 :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -423,6 +423,49 @@
   overflow-y: auto;
   width: 100%;
   box-shadow: var(--shadow-xl);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+  background: var(--border);
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3000;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--brand);
+  color: var(--brand-contrast);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 150ms;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* ============================================

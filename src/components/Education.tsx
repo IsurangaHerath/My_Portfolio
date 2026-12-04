@@ -3,6 +3,7 @@ import { GraduationCap, BookOpen, Award, MapPin, Calendar, CheckCircle, BadgeChe
 import { SectionHeader } from './ui/SectionHeader';
 import { StaggerContainer, StaggerItem } from './ui/AnimatedSection';
 import { EDUCATION } from '../constants/data';
+import '../styles/components/education.css';
 
 const typeConfig = {
   university: { icon: GraduationCap, label: 'University' },
@@ -17,8 +18,7 @@ export function Education() {
   return (
     <section
       id="education"
-      style={{ backgroundColor: 'var(--bg-primary)' }}
-      className="section-padding"
+      className="section-padding edu-section"
       aria-label="Education section"
     >
       <div className="container-lg">
@@ -28,19 +28,12 @@ export function Education() {
           subtitle="My educational journey that shaped my passion for computer science and data science."
         />
 
-        <div style={{ maxWidth: '780px', margin: '0 auto' }}>
-          <StaggerContainer style={{ position: 'relative' }}>
+        <div className="edu-wrapper">
+          <StaggerContainer className="edu-timeline">
             {/* Timeline line */}
             <div
               aria-hidden="true"
-              style={{
-                position: 'absolute',
-                left: '1.625rem',
-                top: '2.5rem',
-                bottom: '2.5rem',
-                width: '1px',
-                backgroundColor: 'var(--border)',
-              }}
+              className="edu-timeline-line"
             />
 
             {EDUCATION.map((edu, index) => {
@@ -50,24 +43,17 @@ export function Education() {
               return (
                 <StaggerItem key={edu.id}>
                   <div
+                    className="edu-item"
                     style={{
-                      display: 'flex',
-                      gap: '1.5rem',
                       marginBottom: index < EDUCATION.length - 1 ? '2rem' : 0,
                     }}
                   >
                     {/* Timeline icon */}
-                    <div style={{ flexShrink: 0, position: 'relative', zIndex: 1 }}>
+                    <div className="edu-icon-wrap">
                       <div
+                        className="edu-icon"
                         style={{
-                          width: '3.25rem',
-                          height: '3.25rem',
-                          borderRadius: '50%',
                           background: index === 0 ? 'var(--bg-card)' : 'var(--bg-secondary)',
-                          border: `1px solid ${index === 0 ? 'var(--border)' : 'var(--border)'}`,
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
                         }}
                       >
                         <Icon
@@ -79,26 +65,20 @@ export function Education() {
 
                     {/* Card */}
                     <div
-                      className="card-dark"
+                      className="card-dark edu-card"
                       style={{
-                        flex: 1,
-                        padding: '1.75rem',
                         opacity: index === 0 ? 1 : 0.85,
                       }}
                     >
                       {/* Header */}
-                      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                        <span className="label-xs" style={{ color: index === 0 ? 'var(--text-muted)' : 'var(--text-muted)' }}>
+                      <div className="edu-card-header">
+                        <span className="label-xs edu-type-label">
                           {config.label}
                         </span>
                         <span
+                          className="edu-status"
                           style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.25rem',
-                            fontSize: '0.6875rem',
-                            color: edu.status === 'Completed' ? '#4ade80' : 'var(--text-muted)',
-                            fontWeight: 500,
+                            color: edu.status === 'Completed' ? 'var(--success)' : 'var(--text-muted)',
                           }}
                         >
                           <CheckCircle size={11} />
@@ -106,81 +86,36 @@ export function Education() {
                         </span>
                       </div>
 
-                      <h3
-                        style={{
-                          fontSize: '1.0625rem',
-                          fontWeight: 700,
-                          color: 'var(--text-primary)',
-                          letterSpacing: '-0.01em',
-                          marginBottom: '0.25rem',
-                        }}
-                      >
+                      <h3 className="edu-degree">
                         {edu.degree}
                       </h3>
 
-                      <div
-                        style={{
-                          display: 'flex',
-                          flexWrap: 'wrap',
-                          gap: '0.75rem',
-                          marginBottom: '1rem',
-                        }}
-                      >
-                        <span
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.25rem',
-                            fontSize: '0.8125rem',
-                            color: 'var(--text-muted)',
-                          }}
-                        >
+                      <div className="edu-meta">
+                        <span className="edu-meta-item">
                           <MapPin size={12} />
                           {edu.institution}
                         </span>
-                        <span
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.25rem',
-                            fontSize: '0.8125rem',
-                            color: 'var(--text-muted)',
-                          }}
-                        >
+                        <span className="edu-meta-item">
                           <Calendar size={12} />
                           {edu.duration}
                         </span>
                       </div>
 
                       {edu.faculty && (
-                        <p className="body-sm" style={{ marginBottom: '0.5rem' }}>
+                        <p className="body-sm edu-faculty">
                           {edu.faculty} · {edu.department}
                         </p>
                       )}
 
                       {edu.description && (
-                        <p className="body-sm" style={{ marginBottom: '1rem', color: 'var(--text-muted)' }}>
+                        <p className="body-sm edu-description">
                           {edu.description}
                         </p>
                       )}
 
                       {/* CGPA */}
                       {edu.cgpa && (
-                        <div
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.375rem',
-                            padding: '0.25rem 0.75rem',
-                            background: 'var(--bg-secondary)',
-                            border: '1px solid var(--border)',
-                            borderRadius: '9999px',
-                            fontSize: '0.75rem',
-                            fontWeight: 500,
-                            color: 'var(--text-secondary)',
-                            marginBottom: '1rem',
-                          }}
-                        >
+                        <div className="edu-cgpa">
                           CGPA: {edu.cgpa}
                         </div>
                       )}
@@ -188,10 +123,10 @@ export function Education() {
                       {/* Highlights */}
                       {edu.highlights.length > 0 && (
                         <div>
-                            <p className="label-xs" style={{ marginBottom: '0.625rem', color: 'var(--text-muted)' }}>
+                            <p className="label-xs edu-subheading">
                             {edu.type === 'university' ? 'Relevant Coursework' : 'Details'}
                           </p>
-                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                          <div className="edu-highlights">
                             {edu.highlights.map((item) => (
                               <span key={item} className="badge">
                                 {item}
@@ -203,19 +138,13 @@ export function Education() {
 
                       {/* Achievements */}
                       {edu.achievements && edu.achievements.length > 0 && (
-                        <div style={{ marginTop: '1rem' }}>
+                        <div className="edu-block">
                           {edu.achievements.map((ach) => (
                             <div
                               key={ach}
-                              style={{
-                                display: 'flex',
-                                alignItems: 'flex-start',
-                                gap: '0.5rem',
-                                fontSize: '0.8125rem',
-                                color: 'var(--text-muted)',
-                              }}
+                              className="edu-achievement"
                             >
-                              <span style={{ color: 'var(--text-muted)', flexShrink: 0, marginTop: '2px' }}>—</span>
+                              <span className="edu-achievement-dash">—</span>
                               {ach}
                             </div>
                           ))}
@@ -224,46 +153,28 @@ export function Education() {
 
                       {/* Diploma Certificates */}
                       {edu.certifications && edu.certifications.length > 0 && (
-                        <div style={{ marginTop: '1rem' }}>
-                          <p className="label-xs" style={{ marginBottom: '0.625rem', color: 'var(--text-muted)' }}>
+                        <div className="edu-block">
+                          <p className="label-xs edu-subheading">
                             Diploma Courses &amp; Certificates
                           </p>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                          <div className="edu-cert-list">
                             {edu.certifications.map((cert) =>
                               cert.image ? (
                                 <button
                                   key={cert.title}
                                   onClick={() => setViewImage(cert.image ?? null)}
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '0.5rem',
-                                    fontSize: '0.8125rem',
-                                    color: 'var(--accent)',
-                                    background: 'none',
-                                    border: 'none',
-                                    padding: 0,
-                                    cursor: 'pointer',
-                                    textAlign: 'left',
-                                    transition: 'color 200ms',
-                                  }}
+                                  className="edu-cert-btn"
                                 >
-                                  <BadgeCheck size={14} style={{ flexShrink: 0 }} />
-                                  <span style={{ flex: 1 }}>{cert.title}</span>
-                                  <ImageIcon size={13} style={{ flexShrink: 0, opacity: 0.7 }} />
+                                  <BadgeCheck size={14} className="edu-cert-icon" />
+                                  <span className="edu-cert-title">{cert.title}</span>
+                                  <ImageIcon size={13} className="edu-cert-image-icon" />
                                 </button>
                               ) : (
                                 <span
                                   key={cert.title}
-                                  style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '0.5rem',
-                                    fontSize: '0.8125rem',
-                                    color: 'var(--text-secondary)',
-                                  }}
+                                  className="edu-cert-item"
                                 >
-                                  <BadgeCheck size={14} style={{ flexShrink: 0, color: 'var(--text-muted)' }} />
+                                  <BadgeCheck size={14} className="edu-cert-icon edu-cert-icon--muted" />
                                   {cert.title}
                                 </span>
                               )
@@ -283,31 +194,13 @@ export function Education() {
       {viewImage && (
         <div
           onClick={() => setViewImage(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0,0,0,0.65)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            zIndex: 9999,
-            cursor: 'zoom-out',
-            padding: '2rem',
-          }}
+          className="edu-lightbox"
         >
           <img
             src={viewImage}
             alt="Diploma certificate"
             onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '95vw',
-              maxHeight: '95vh',
-              objectFit: 'contain',
-              borderRadius: '12px',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
-            }}
+            className="edu-lightbox-img"
           />
         </div>
       )}

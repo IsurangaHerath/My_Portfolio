@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found | Isuranga Herath</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23FFFFFF'%3EIH%3C/text%3E%3C/svg%3E" />
+    <style>
+      :root {
+        --bg: #050505;
+        --card: #171717;
+        --border: #2a2a2a;
+        --text: #ffffff;
+        --muted: #888888;
+        --brand: #e8875c;
+        --brand-contrast: #050505;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #ffffff;
+          --card: #ffffff;
+          --border: #e4e4e7;
+          --text: #0a0a0a;
+          --muted: #52525b;
+          --brand: #c2410c;
+          --brand-contrast: #ffffff;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background-image:
+          linear-gradient(color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px),
+          linear-gradient(90deg, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      main {
+        max-width: 32rem;
+        width: 100%;
+        text-align: center;
+        padding: 3rem 2rem;
+        border: 1px solid var(--border);
+        border-radius: 1.25rem;
+        background: color-mix(in srgb, var(--card) 85%, transparent);
+      }
+      .code {
+        font-size: clamp(4rem, 18vw, 7rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        color: var(--brand);
+        margin: 0 0 1rem;
+      }
+      h1 { font-size: 1.5rem; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+      p { color: var(--muted); line-height: 1.6; margin: 0 0 2rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      a.btn-primary { background: var(--brand); border-color: var(--brand); color: var(--brand-contrast); }
+      a.btn:hover { transform: translateY(-1px); }
+      a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code" aria-hidden="true">404</p>
+      <h1>This page doesn't exist</h1>
+      <p>The link may be broken or the page may have moved. Everything on this portfolio lives on the home page.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/My_Portfolio/">Back to portfolio</a>
+        <a class="btn" href="/My_Portfolio/#projects">View projects</a>
+        <a class="btn" href="/My_Portfolio/#contact">Contact</a>
+      </div>
+    </main>
+  </body>
+</html>

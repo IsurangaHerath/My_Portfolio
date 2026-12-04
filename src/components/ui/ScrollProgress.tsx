@@ -16,8 +16,8 @@ export function ScrollProgress() {
         top: 0,
         left: 0,
         right: 0,
-        height: '2px',
-        background: 'color-mix(in srgb, var(--accent) 60%, transparent)',
+        height: '3px',
+        background: 'var(--brand)',
         transformOrigin: '0%',
         zIndex: 9999,
       }}

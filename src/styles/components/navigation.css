@@ -1,0 +1,104 @@
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: background-color 300ms, border-color 300ms, backdrop-filter 300ms;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  height: 4rem;
+  gap: 2rem;
+}
+
+.nav-logo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.nav-logo-accent {
+  color: var(--text-muted);
+}
+
+.nav-spacer {
+  flex: 1;
+}
+
+.nav-desktop-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Doubled class so it overrides the global .nav-link-item radius/transition,
+   matching the previous inline-style precedence. */
+.nav-link-item.nav-link {
+  padding: 0.375rem 0.875rem;
+  text-decoration: none;
+  border-radius: 0.375rem 0.375rem 0 0;
+  transition: color 200ms, border-color 200ms;
+}
+
+.nav-sep {
+  width: 0.75rem;
+}
+
+.nav-mobile-right {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.nav-mobile-menu {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-primary) 95%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.nav-mobile-list {
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-mobile-link {
+  padding: 0.75rem 0;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--bg-secondary);
+  display: block;
+  transition: color 200ms;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-btn { display: none !important; }
+  .mobile-right { display: none !important; }
+}
+@media (max-width: 767px) {
+  .desktop-nav { display: none !important; }
+  .desktop-nav-sep { display: none !important; }
+  .mobile-right { display: flex !important; }
+}

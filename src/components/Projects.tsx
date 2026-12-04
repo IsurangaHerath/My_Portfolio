@@ -111,7 +111,7 @@ export function Projects() {
         </div>
       </div>
 
-      <Modal isOpen={!!paletteProject} onClose={() => setPaletteProjectId(null)} maxWidth="720px">
+      <Modal isOpen={!!paletteProject} onClose={() => setPaletteProjectId(null)} maxWidth="720px" ariaLabel={paletteProject ? `${paletteProject.title} details` : undefined}>
         {paletteProject && <ProjectModal project={paletteProject} onClose={() => setPaletteProjectId(null)} />}
       </Modal>
 

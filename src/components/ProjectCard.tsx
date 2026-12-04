@@ -4,6 +4,7 @@ import { Github, ExternalLink, ChevronRight, CheckCircle, Brain, Code2, Star } f
 import { Modal } from './ui/Modal';
 import type { Project } from '../constants/data';
 import { ProjectModal } from './ProjectModal';
+import { track } from '../lib/analytics';
 
 interface ProjectCardProps {
   project: Project;
@@ -83,11 +84,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 fontSize: '0.6875rem',
                 color:
                   project.status === 'Completed'
-                    ? '#4ade80'
+                    ? 'var(--success)'
                     : project.status === 'In Progress'
-                      ? '#fbbf24'
+                      ? 'var(--warning)'
                       : project.status === 'Planning'
-                        ? '#60a5fa'
+                        ? 'var(--info)'
                         : 'var(--text-muted)',
                 fontWeight: 500,
               }}
@@ -171,7 +172,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
             <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.2 }}>
               <button
-                onClick={() => setIsModalOpen(true)}
+                onClick={() => {
+                  setIsModalOpen(true);
+                  track('project_open', { project: project.id });
+                }}
                 className="btn-ghost"
                 style={{ fontSize: '0.8125rem', gap: '0.25rem', padding: '0.25rem 0.5rem' }}
               >
@@ -182,7 +186,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </motion.div>
 
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} maxWidth="720px">
+      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} maxWidth="720px" ariaLabel={`${project.title} details`}>
         <ProjectModal project={project} onClose={() => setIsModalOpen(false)} />
       </Modal>
     </>

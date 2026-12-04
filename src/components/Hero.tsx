@@ -2,6 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Github, Linkedin, Mail, ArrowDown, ArrowRight, Download, MessageCircle } from 'lucide-react';
 import { openChat } from '../lib/events';
+import { track } from '../lib/analytics';
 import { useTypingAnimation } from '../hooks/useTypingAnimation';
 import { PERSONAL_INFO, TYPING_ROLES, STATS, PROJECTS } from '../constants/data';
 
@@ -102,7 +103,7 @@ export function Hero() {
               <a href="#projects" onClick={scrollTo('#projects')} className="btn-primary">
                 View My Work <ArrowRight size={16} />
               </a>
-              <a href={PERSONAL_INFO.cvUrl} download className="btn-secondary">
+              <a href={PERSONAL_INFO.cvUrl} download className="btn-secondary" onClick={() => track('cv_download', { from: 'hero' })}>
                 <Download size={16} /> Download CV
               </a>
               <a href="#contact" onClick={scrollTo('#contact')} className="btn-secondary">

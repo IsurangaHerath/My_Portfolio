@@ -1,0 +1,272 @@
+/* ============================================
+   CERTIFICATE CARD + MODAL
+   Global classes (.badge, .body-sm, ...) are loaded after this file,
+   so overrides of their properties use compound selectors.
+   ============================================ */
+
+/* Thumbnail used in the modal (fallback + image) */
+.cert-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-secondary) 100%);
+  gap: 0.5rem;
+}
+
+.cert-thumb-fallback-label {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.cert-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Thumbnail used on the card */
+.cert-card-thumb {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-secondary) 100%);
+}
+
+.cert-card-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cert-card-thumb-title {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Modal */
+.cert-modal {
+  padding: 2rem;
+}
+
+.cert-modal-image {
+  width: 100%;
+  height: 220px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.cert-modal-header {
+  margin-bottom: 1.5rem;
+}
+
+.badge-primary.cert-modal-category {
+  margin-bottom: 0.75rem;
+  display: inline-flex;
+}
+
+.cert-modal-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.body-sm.cert-modal-institute {
+  color: var(--text-muted);
+}
+
+.cert-modal-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.cert-modal-meta-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.cert-modal-meta-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.25rem;
+}
+
+.cert-modal-meta-value {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.cert-modal-meta-value--mono {
+  font-family: monospace;
+}
+
+.cert-modal-desc-section {
+  margin-bottom: 1.5rem;
+}
+
+.label-xs.cert-modal-desc-label {
+  margin-bottom: 0.5rem;
+}
+
+.body-base.cert-modal-desc {
+  color: var(--text-muted);
+}
+
+.cert-modal-skills-section {
+  margin-bottom: 2rem;
+}
+
+.label-xs.cert-modal-skills-label {
+  margin-bottom: 0.75rem;
+}
+
+.cert-modal-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cert-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-primary.cert-modal-action,
+.btn-secondary.cert-modal-action {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* Full-screen image viewer */
+.cert-viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: zoom-out;
+  padding: 2rem;
+}
+
+.cert-viewer-img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* Card (border + box-shadow stay inline: they depend on hover state) */
+.card-glass.cert-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.cert-card-media {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.cert-card-media-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.cert-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cert-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+/* color stays inline: depends on cert.status */
+.cert-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.heading-card.cert-card-title {
+  margin-bottom: 0.375rem;
+}
+
+.body-sm.cert-card-institute {
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.cert-card-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge.cert-card-skill {
+  font-size: 0.6875rem;
+}
+
+.badge.cert-card-skill--more {
+  color: var(--text-muted);
+}
+
+.cert-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.body-sm.cert-card-footer-hint {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.btn-ghost.cert-card-view-btn {
+  font-size: 0.8125rem;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+}

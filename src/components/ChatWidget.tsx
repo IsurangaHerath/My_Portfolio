@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback, FormEvent, ReactNode } from 'react';
 import { EVENTS, onEvent } from '../lib/events';
+import { track } from '../lib/analytics';
 
 // Set VITE_CHAT_API in .env to change the backend (defaults to the Render service).
 const CHAT_API: string =
@@ -154,7 +155,14 @@ export function ChatWidget() {
   }, [warmUp]);
 
   // Opened from the hero button or the command palette
-  useEffect(() => onEvent(EVENTS.openChat, () => setOpen(true)), []);
+  useEffect(
+    () =>
+      onEvent(EVENTS.openChat, () => {
+        track('chat_open', { from: 'shortcut' });
+        setOpen(true);
+      }),
+    [],
+  );
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
@@ -170,7 +178,8 @@ export function ChatWidget() {
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    // Ignore Esc already handled by the command palette or a dialog
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !e.defaultPrevented && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
@@ -241,7 +250,7 @@ export function ChatWidget() {
   return (
     <>
       <style>{`
-        :root { --chat-dark: #DDD2BE; --chat-on-dark: #000000; }
+        :root { --chat-dark: #F4F4F5; --chat-on-dark: #000000; }
         .dark { --chat-dark: #262626; --chat-on-dark: #FFFFFF; }
         .chat-input::placeholder { color: var(--chat-on-dark); opacity: .7; }
         .ihc-panel { position: fixed; right: 20px; bottom: 90px; z-index: 1001; display: flex; flex-direction: column;
@@ -290,7 +299,10 @@ export function ChatWidget() {
         }}
       >
         <button
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => {
+            if (!open) track('chat_open', { from: 'launcher' });
+            setOpen((o) => !o);
+          }}
           onMouseEnter={() => status !== 'ready' && warmUp()}
           onFocus={() => status !== 'ready' && warmUp()}
           aria-label={open ? 'Close chat' : 'Open chat'}

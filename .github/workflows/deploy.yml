@@ -33,11 +33,20 @@ jobs:
         run: npm run typecheck
 
       - name: Build
-        env:
-          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
-          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
-          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
         run: npm run build
+
+      # Quality gate: fails the deploy if accessibility / SEO / best-practices drop below 90.
+      # Performance is reported as a warning only, because shared CI runners make it noisy.
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.x autorun
+
+      - name: Upload Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: .lighthouseci/
+          if-no-files-found: ignore
       
       - name: Setup Pages
         uses: actions/configure-pages@v4

@@ -27,8 +27,9 @@ export function BackToTop() {
           aria-label="Back to top"
           style={{
             position: 'fixed',
-            bottom: '2rem',
-            right: '2rem',
+            // Sits directly above the chat launcher (56px button, 20px from the edge)
+            bottom: '5.5rem',
+            right: '1.5rem',
             width: '3rem',
             height: '3rem',
             borderRadius: '9999px',

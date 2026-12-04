@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Download, Calendar, Award, ChevronRight, CheckCircle } from 'lucide-react';
 import { Modal } from './ui/Modal';
 import type { Certificate } from '../constants/data';
+import '../styles/components/certificate-card.css';
 
 interface CertificateCardProps {
   cert: Certificate;
@@ -14,21 +15,9 @@ function CertThumbnail({ cert }: { cert: Certificate }) {
 
   if (!cert.image || imgError) {
     return (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: 'linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-secondary) 100%)',
-          gap: '0.5rem',
-          paddingRight: '10rem'
-        }}
-      >
+      <div className="cert-thumb-fallback">
         <Award size={28} color="var(--text-muted)" />
-        <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.05em' }}>
+        <span className="cert-thumb-fallback-label">
           {(cert.category || '').toUpperCase()}
         </span>
       </div>
@@ -40,7 +29,7 @@ function CertThumbnail({ cert }: { cert: Certificate }) {
       src={cert.image}
       alt={`${cert.title} certificate`}
       onError={() => setImgError(true)}
-      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+      className="cert-thumb-img"
       loading="lazy"
     />
   );
@@ -50,34 +39,17 @@ function CertificateCardThumbnail({ cert }: { cert: Certificate }) {
   const showImage = !!cert.image && !imgError;
 
   return (
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        textAlign: 'center',
-        background: 'linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-secondary) 100%)',
-      }}
-    >
+    <div className="cert-card-thumb">
       {showImage ? (
         <img
           src={cert.image}
           alt={`${cert.title} certificate`}
           onError={() => setImgError(true)}
           loading="lazy"
-          style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+          className="cert-card-thumb-img"
         />
       ) : (
-        <h2
-          style={{
-            color: 'var(--text-primary)',
-            fontSize: '1rem',
-            fontWeight: 700,
-          }}
-        >
+        <h2 className="cert-card-thumb-title">
           {cert.title}
         </h2>
       )}
@@ -90,78 +62,55 @@ export function CertificateModal({ cert, onClose }: { cert: Certificate; onClose
   const [showImageViewer, setShowImageViewer] = useState(false);
   
   return (
-    <div style={{ padding: '2rem' }}>
+    <div className="cert-modal">
       {/* Image */}
       <div
         onClick={() => setShowImageViewer(true)}
-        style={{
-          width: '100%',
-          height: '220px',
-          borderRadius: '0.75rem',
-          overflow: 'hidden',
-          marginBottom: '1.5rem',
-          background: 'var(--bg-secondary)',
-          border: '1px solid var(--border)',
-        }}
+        className="cert-modal-image"
       >
         <CertThumbnail cert={cert} />
       </div>
 
       {/* Header */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <span className="badge-primary" style={{ marginBottom: '0.75rem', display: 'inline-flex' }}>
+      <div className="cert-modal-header">
+        <span className="badge-primary cert-modal-category">
           {cert.category}
         </span>
-        <h2
-          style={{
-            fontSize: '1.375rem',
-            fontWeight: 700,
-            color: 'var(--text-primary)',
-            letterSpacing: '-0.02em',
-            marginBottom: '0.25rem',
-          }}
-        >
+        <h2 className="cert-modal-title">
           {cert.title}
         </h2>
-        <p className="body-sm" style={{ color: 'var(--text-muted)' }}>{cert.institute}</p>
+        <p className="body-sm cert-modal-institute">{cert.institute}</p>
       </div>
 
       {/* Meta info */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '0.875rem',
-          marginBottom: '1.5rem',
-        }}
-      >
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', marginBottom: '0.25rem' }}>
+      <div className="cert-modal-meta">
+        <div className="cert-modal-meta-item">
+          <div className="cert-modal-meta-label">
             <Calendar size={12} color="var(--text-muted)" />
             <span className="label-xs">Issue Date</span>
           </div>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', fontWeight: 500 }}>{cert.completionDate}</p>
+          <p className="cert-modal-meta-value">{cert.completionDate}</p>
         </div>
-        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '0.75rem', padding: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', marginBottom: '0.25rem' }}>
+        <div className="cert-modal-meta-item">
+          <div className="cert-modal-meta-label">
             <span className="label-xs">Credential ID</span>
           </div>
-          <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', fontWeight: 500, fontFamily: 'monospace' }}>
+          <p className="cert-modal-meta-value cert-modal-meta-value--mono">
             {cert.credentialId}
           </p>
         </div>
       </div>
 
       {/* Description */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <p className="label-xs" style={{ marginBottom: '0.5rem' }}>Description</p>
-        <p className="body-base" style={{ color: 'var(--text-muted)' }}>{cert.description}</p>
+      <div className="cert-modal-desc-section">
+        <p className="label-xs cert-modal-desc-label">Description</p>
+        <p className="body-base cert-modal-desc">{cert.description}</p>
       </div>
 
       {/* Skills */}
-      <div style={{ marginBottom: '2rem' }}>
-        <p className="label-xs" style={{ marginBottom: '0.75rem' }}>Skills Learned</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+      <div className="cert-modal-skills-section">
+        <p className="label-xs cert-modal-skills-label">Skills Learned</p>
+        <div className="cert-modal-skills">
           {cert.skills.map((skill) => (
             <span key={skill} className="badge">{skill}</span>
           ))}
@@ -169,21 +118,19 @@ export function CertificateModal({ cert, onClose }: { cert: Certificate; onClose
       </div>
 
       {/* Buttons */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+      <div className="cert-modal-actions">
         <a
           href={cert.verificationUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-primary"
-          style={{ flex: 1, minWidth: '140px' }}
+          className="btn-primary cert-modal-action"
         >
           <ExternalLink size={15} />
           Verify Certificate
         </a>
         <button
           onClick={() => alert('Download feature: Link your certificate PDF here.')}
-          className="btn-secondary"
-          style={{ flex: 1, minWidth: '140px' }}
+          className="btn-secondary cert-modal-action"
         >
           <Download size={15} />
           Download
@@ -195,31 +142,13 @@ export function CertificateModal({ cert, onClose }: { cert: Certificate; onClose
       {showImageViewer && (
   <div
     onClick={() => setShowImageViewer(false)}
-    style={{
-      position: 'fixed',
-      inset: 0,
-      background: 'rgba(0,0,0,0.65)',
-      backdropFilter: 'blur(12px)',
-      WebkitBackdropFilter: 'blur(12px)',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      zIndex: 9999,
-      cursor: 'zoom-out',
-      padding: '2rem',
-    }}
+    className="cert-viewer"
   >
     <img
       src={cert.image}
       alt={cert.title}
       onClick={(e) => e.stopPropagation()}
-      style={{
-        maxWidth: '95vw',
-        maxHeight: '95vh',
-        objectFit: 'contain',
-        borderRadius: '12px',
-        boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
-      }}
+      className="cert-viewer-img"
     />
   </div>
 )}
@@ -240,7 +169,7 @@ export function CertificateCard({ cert }: CertificateCardProps) {
       <motion.div
         whileHover={{ scale: 1.02 }}
         transition={{ duration: 0.25, ease: [0.21, 0.47, 0.32, 0.98] }}
-        className="card-glass"
+        className="card-glass cert-card"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onClick={() => setIsModalOpen(true)}
@@ -249,80 +178,67 @@ export function CertificateCard({ cert }: CertificateCardProps) {
         onKeyDown={(e) => e.key === 'Enter' && setIsModalOpen(true)}
         aria-label={`View ${cert.title} certificate details`}
         style={{
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-          height: '100%',
           border: cardBorder,
           boxShadow: cardShadow,
-          transition: 'border-color 250ms ease, box-shadow 250ms ease',
         }}
       >
         {/* Card Thumbnail */}
-        <div style={{ width: '100%', height: '180px', overflow: 'hidden' }}>
+        <div className="cert-card-media">
           <motion.div
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-            style={{ width: '100%', height: '100%' }}
+            className="cert-card-media-inner"
           >
             <CertificateCardThumbnail cert={cert} />  
           </motion.div>
         </div>
 
         {/* Card Body */}
-        <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+        <div className="cert-card-body">
+          <div className="cert-card-top">
             <span className="badge-primary">{cert.category}</span>
             <span className="badge">{cert.completionDate}</span>
           </div>
 
           <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-              fontSize: '0.6875rem',
-              color: cert.status === 'Completed' ? '#4ade80' : 'var(--text-muted)',
-              fontWeight: 500,
-              marginBottom: '0.5rem',
-            }}
+            className="cert-card-status"
+            style={{ color: cert.status === 'Completed' ? 'var(--success)' : 'var(--text-muted)' }}
           >
             <CheckCircle size={11} />
             {cert.status}
           </span>
 
-          <h3 className="heading-card" style={{ marginBottom: '0.375rem' }}>
+          <h3 className="heading-card cert-card-title">
             {cert.title}
           </h3>
-          <p className="body-sm" style={{ marginBottom: '1rem', flex: 1 }}>
+          <p className="body-sm cert-card-institute">
             {cert.institute}
           </p>
 
           {/* Tech Badges */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem', marginBottom: '1.25rem' }}>
+          <div className="cert-card-skills">
             {cert.skills.slice(0, 3).map((skill) => (
-              <span key={skill} className="badge" style={{ fontSize: '0.6875rem' }}>
+              <span key={skill} className="badge cert-card-skill">
                 {skill}
               </span>
             ))}
             {cert.skills.length > 3 && (
-              <span className="badge" style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
+              <span className="badge cert-card-skill cert-card-skill--more">
                 +{cert.skills.length - 3}
               </span>
             )}
           </div>
 
           {/* Footer actions */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '0.75rem', borderTop: '1px solid var(--border)' }}>
-            <span className="body-sm" style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
+          <div className="cert-card-footer">
+            <span className="body-sm cert-card-footer-hint">
               <ExternalLink size={12} />
               View details
             </span>
             <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.2 }}>
               <button
                 onClick={(e) => { e.stopPropagation(); setIsModalOpen(true); }}
-                className="btn-ghost"
-                style={{ fontSize: '0.8125rem', gap: '0.25rem', padding: '0.25rem 0.5rem' }}
+                className="btn-ghost cert-card-view-btn"
               >
                 View Certificate <ChevronRight size={14} />
               </button>

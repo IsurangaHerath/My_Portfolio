@@ -1,0 +1,212 @@
+/* ============================================
+   EDUCATION
+   ============================================ */
+.edu-section {
+  background-color: var(--bg-primary);
+}
+
+.edu-wrapper {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.edu-timeline {
+  position: relative;
+}
+
+.edu-timeline-line {
+  position: absolute;
+  left: 1.625rem;
+  top: 2.5rem;
+  bottom: 2.5rem;
+  width: 1px;
+  background-color: var(--border);
+}
+
+.edu-item {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.edu-icon-wrap {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.edu-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edu-card {
+  flex: 1;
+  padding: 1.75rem;
+}
+
+.edu-card-header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.edu-type-label {
+  color: var(--text-muted);
+}
+
+.edu-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.edu-degree {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.edu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.edu-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.edu-faculty {
+  margin-bottom: 0.5rem;
+}
+
+.edu-description {
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}
+
+.edu-cgpa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.edu-subheading {
+  margin-bottom: 0.625rem;
+  color: var(--text-muted);
+}
+
+.edu-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.edu-block {
+  margin-top: 1rem;
+}
+
+.edu-achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.edu-achievement-dash {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.edu-cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edu-cert-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  transition: color 200ms;
+}
+
+.edu-cert-icon {
+  flex-shrink: 0;
+}
+
+.edu-cert-icon--muted {
+  color: var(--text-muted);
+}
+
+.edu-cert-image-icon {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.edu-cert-title {
+  flex: 1;
+}
+
+.edu-cert-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.edu-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: zoom-out;
+  padding: 2rem;
+}
+
+.edu-lightbox-img {
+  max-width: 95vw;
+  max-height: 95vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}

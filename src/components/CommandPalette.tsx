@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS, CERTIFICATES } from '../constants/data';
 import { EVENTS, onEvent, openChat, openProject, openCertificate, scrollToSection } from '../lib/events';
+import { track } from '../lib/analytics';
 
 type Item = {
   id: string;
@@ -156,6 +157,7 @@ export function CommandPalette() {
 
   const runItem = (item: Item | undefined) => {
     if (!item) return;
+    track('palette_action', { item: item.id });
     setOpen(false);
     // Let the palette unmount (and focus restore) before navigating/opening modals
     setTimeout(item.run, 60);

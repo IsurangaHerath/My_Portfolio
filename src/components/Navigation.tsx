@@ -5,6 +5,7 @@ import { PALETTE_SHORTCUT } from './CommandPalette';
 import { openPalette } from '../lib/events';
 import { useScrollVisibility } from '../hooks/useScrollVisibility';
 import { ThemeToggle } from './ui/ThemeToggle';
+import '../styles/components/navigation.css';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -49,52 +50,32 @@ export function Navigation() {
       initial={{ y: 0 }}
       animate={{ y: isVisible ? 0 : -100 }}
       transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+      className="nav-bar"
       style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
         backgroundColor: isScrolled ? 'color-mix(in srgb, var(--bg-primary) 85%, transparent)' : 'transparent',
         backdropFilter: isScrolled ? 'blur(16px)' : 'none',
         WebkitBackdropFilter: isScrolled ? 'blur(16px)' : 'none',
         borderBottom: isScrolled ? '1px solid var(--border)' : '1px solid transparent',
-        transition: 'background-color 300ms, border-color 300ms, backdrop-filter 300ms',
       }}
       role="navigation"
       aria-label="Main navigation"
     >
       <div className="container-lg">
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            height: '4rem',
-            gap: '2rem',
-          }}
-        >
+        <div className="nav-inner">
           {/* Logo stays on the LEFT */}
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleLinkClick('#home'); }}
-            style={{
-              fontSize: '1rem',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-              textDecoration: 'none',
-              letterSpacing: '-0.02em',
-              flexShrink: 0,
-              textAlign: 'center'
-            }}
+            className="nav-logo"
           >
-            Isuranga <br /> Herath<span style={{ color: 'var(--text-muted)' }}></span>
+            Isuranga <br /> Herath<span className="nav-logo-accent"></span>
           </a>
 
           {/* Spacer pushes everything else to the right */}
-          <div style={{ flex: 1 }} />
+          <div className="nav-spacer" />
 
           {/* Nav links on the RIGHT side (desktop only) */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} className="desktop-nav">
+          <div className="desktop-nav nav-desktop-links">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
@@ -102,14 +83,10 @@ export function Navigation() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); handleLinkClick(link.href); }}
-                  className={`nav-link-item ${isActive ? 'active' : ''}`}
+                  className={`nav-link-item nav-link ${isActive ? 'active' : ''}`}
                   style={{
-                    padding: '0.375rem 0.875rem',
                     color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
-                    textDecoration: 'none',
                     borderBottom: isActive ? '2px solid var(--accent)' : '2px solid transparent',
-                    borderRadius: '0.375rem 0.375rem 0 0',
-                    transition: 'color 200ms, border-color 200ms',
                   }}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -117,7 +94,7 @@ export function Navigation() {
                 </a>
               );
             })}
-            <div className="desktop-nav-sep" style={{ width: '0.75rem' }} />
+            <div className="desktop-nav-sep nav-sep" />
             <button type="button" className="cmdk-trigger" onClick={openPalette} aria-label="Open search" title={`Search (${PALETTE_SHORTCUT})`}>
               <Search size={14} />
               <kbd className="cmdk-kbd">{PALETTE_SHORTCUT}</kbd>
@@ -126,7 +103,7 @@ export function Navigation() {
           </div>
 
           {/* Mobile right section: ThemeToggle + menu button */}
-          <div className="mobile-right" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+          <div className="mobile-right nav-mobile-right">
             <button type="button" className="cmdk-trigger" onClick={openPalette} aria-label="Open search" title={`Search (${PALETTE_SHORTCUT})`}>
               <Search size={14} />
               <kbd className="cmdk-kbd">{PALETTE_SHORTCUT}</kbd>
@@ -134,18 +111,9 @@ export function Navigation() {
             <ThemeToggle />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="mobile-menu-btn"
+              className="mobile-menu-btn nav-menu-btn"
               aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-                padding: '0.5rem',
-              }}
             >
               <AnimatePresence mode="wait">
                 {isMenuOpen ? (
@@ -184,14 +152,9 @@ export function Navigation() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-            style={{
-              overflow: 'hidden',
-              borderTop: '1px solid var(--border)',
-              background: 'color-mix(in srgb, var(--bg-primary) 95%, transparent)',
-              backdropFilter: 'blur(16px)',
-            }}
+            className="nav-mobile-menu"
           >
-            <div style={{ padding: '1rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+            <div className="nav-mobile-list">
               {navLinks.map((link, i) => {
                 const isActive = activeSection === link.href.slice(1);
                 return (
@@ -202,15 +165,10 @@ export function Navigation() {
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
+                    className="nav-mobile-link"
                     style={{
-                      padding: '0.75rem 0',
-                      fontSize: '0.9375rem',
                       fontWeight: isActive ? 600 : 500,
                       color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
-                      textDecoration: 'none',
-                      borderBottom: '1px solid var(--bg-secondary)',
-                      display: 'block',
-                      transition: 'color 200ms',
                     }}
                   >
                     {link.name}
@@ -221,18 +179,6 @@ export function Navigation() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <style>{`
-        @media (min-width: 768px) {
-          .mobile-menu-btn { display: none !important; }
-          .mobile-right { display: none !important; }
-        }
-        @media (max-width: 767px) {
-          .desktop-nav { display: none !important; }
-          .desktop-nav-sep { display: none !important; }
-          .mobile-right { display: flex !important; }
-        }
-      `}</style>
     </motion.nav>
   );
 }
